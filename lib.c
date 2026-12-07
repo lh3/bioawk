@@ -180,6 +180,10 @@ int getrec(char **pbuf, int *pbufsize, int isrecord)	/* get next input record */
 
 void nextfile(void)
 {
+	if (bio_fmt != BIO_NULL) {
+		bio_nextfile();
+		return;
+	}
 	if (infile != NULL && infile != stdin)
 		fclose(infile);
 	infile = NULL;

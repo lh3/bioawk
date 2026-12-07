@@ -247,6 +247,17 @@ static kseq_t *g_kseq;
 static int g_firsttime = 1, g_is_stdin = 0;
 static kstring_t g_str;
 
+void bio_nextfile(void)
+{
+	extern int argno;
+	if (!g_is_stdin) {
+		kseq_destroy(g_kseq);
+		if (g_fp) gzclose(g_fp);
+	}
+	g_fp = 0; g_kseq = 0; g_is_stdin = 0;
+	argno++;
+}
+
 int bio_getrec(char **pbuf, int *psize, int isrecord)
 {
 	extern Awkfloat *ARGC;
@@ -354,12 +365,7 @@ getrec_start:
 			return 1;
 		}
 		/* EOF arrived on this file; set up next */
-		if (!g_is_stdin) {
-			kseq_destroy(g_kseq);
-			gzclose(g_fp);
-		}
-		g_fp = 0; g_kseq = 0; g_is_stdin = 0;
-		argno++;
+		bio_nextfile();
 	}
 	buf[0] = saveb0;
 	*pbuf = buf;
