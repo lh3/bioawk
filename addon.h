@@ -20,6 +20,7 @@ int bio_skip_hdr(const char *r);
 void bio_set_colnm(void);
 
 int bio_getrec(char **pbuf, int *psize, int isrecord);
+void bio_nextfile(void);
 
 /* The following explains how to add a new function. 1) Add a function index
  * (e.g. #define BIO_FFOO 102) in addon.h. The integer index must be larger than
